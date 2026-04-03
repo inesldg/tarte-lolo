@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>La Tarte de Tell</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Jersey+10&family=Jersey+20&display=swap');
+
+    :root {
+      --bg: #0f0800;
+      --brique: #3a1a00;
+      --brique2: #5c2a00;
+      --orange: #ff6a00;
+      --jaune: #ffcc00;
+      --rouge: #cc1100;
+      --vert: #44dd44;
+      --bleu: #44aaff;
+      --rose: rgb(249, 108, 214);
+      --texte: #ffcc66;
+      --texte2: #886633;
+      --pixel-sz: 4px;
+      --brun-sombre: #4a2c11;
+      --brun-moyen: #664400;
+      --creme: #fff5e6;
+      --orange-vif: #ff6600;
+      --orange-clair: #ff9933;
+      --rose-titre: #ff4466;
+      --rose-vif: #ff4466;
+      --rose-clair: #ffacc0;
+      --rose-sombre: #660022;
+      --brun-fond: #2a1a10;
+      --creme-fond: rgba(255, 245, 230, 0.9);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter';
+      color: var(--texte);
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ===================== ÉCRAN ACCUEIL ===================== */
+    #screenStart {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #screenStart::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('img/cuisinepixel2.png');
+      background-size: cover;
+      background-position: center;
+      background-color: rgba(78, 77, 77, 0.5);
+      background-blend-mode: lighten;
+      filter: blur(2px);
+      z-index: 0;
+    }
+
+    #screenStart h1,
+    #screenStart .TexteIntro,
+    #screenStart .texteintro2,
+    #screenStart .pixelBtn,
+    #screenStart #micPermBlock {
+      position: relative;
+      z-index: 1;
+    }
+
+    .imgCuisinier {
+      z-index: 3;
+      position: fixed;
+      top: 50px;
+      right: -85px;
+      transform: rotate(-35deg);
+    }
+
+    img {
+      width: 200px;
+      height: auto;
+    }
+
+    .TexteIntro::after,
+    .texteintro2::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 18px;
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-left: 24px solid var(--brun-sombre);
+    }
+
+    .TexteIntro,
+    .texteintro2 {
+      position: relative;
+      background: #fab4dcf2;
+      padding: 18px 24px;
+      border: 3px solid var(--brun-sombre);
+      border-radius: 20px;
+      color: var(--brun-sombre);
+      font-weight: bold;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      box-shadow: -6px 6px 0px rgba(0, 0, 0, 0.15);
+      max-width: 80%;
+      margin: 10px auto;
+    }
+
+    .texteintro2 {
+      color: var(--brun-moyen);
+      font-size: 16px;
+    }
+
+    /* ===================== BLOC PERMISSION MICRO ===================== */
+    #micPermBlock {
+      display: flex;
+      flex-direction: column;
+      margin-top: 20px;
+      align-items: center;
+      gap: 12px;
+      background: rgba(27, 1, 12, 0.88);
+      border: 3px solid var(--rose-vif);
+      border-radius: 8px;
+      padding: 18px 24px;
+      min-width: 90%;
+      max-width: 90%;
+      box-shadow: 0 0 20px rgba(255, 68, 102, 0.35), 4px 4px 0px #3a1a00;
+    }
+
+    #micPermBlock .mic-txt {
+      font-size: 16px;
+      color: #faf2b4f2;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    #micPermBlock .mic-status {
+      font-size: 13px;
+      color: #aaa;
+      text-align: center;
+      line-height: 1.6;
+      min-height: 28px;
+    }
+
+    #micPermBlock .mic-status.ok {
+      color: var(--vert);
+    }
+
+    #micPermBlock .mic-status.err {
+      color: var(--rouge);
+    }
+
+    #micLevelWrap {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #micLevelWrap .lev-lbl {
+      font-size: 13px;
+      color: var(--texte2);
+    }
+
+    #micLevelBg {
+      width: 100%;
+      height: 12px;
+      background: #1a0800;
+      border: 2px solid #5c2a00;
+      overflow: hidden;
+    }
+
+    #micLevelFill {
+      height: 100%;
+      width: 0%;
+      background: var(--vert);
+      transition: width 0.05s;
+    }
+
+    /* ===================== BOUTON PIXEL ===================== */
+    .pixelBtn {
+      background-color: #e16077;
+      color: #ffffff;
+      padding: 18px 35px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: none;
+      box-shadow: inset 4px 4px 0px #f195ab, inset -4px -4px 0px #962141;
+      transition: transform 0.1s, box-shadow 0.1s;
+      cursor: pointer;
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .pixelBtn:disabled {
+      background-color: transparent;
+      color: transparent;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .pixelBtn:not(:disabled):active {
+      transform: scale(0.95) translate(2px, 2px);
+      box-shadow: inset 2px 2px 0px #f195ab, inset -2px -2px 0px #880000, 2px 2px 0px var(--brun-sombre);
+    }
+
+    #btnMicPerm {
+      background-color: #e16077;
+      padding: 14px 24px;
+      font-size: 13px;
+      box-shadow: inset 3px 3px 0px #e077aa, inset -3px -3px 0px #7a1133;
+    }
+
+    #btnMicPerm:not(:disabled):active {
+      transform: scale(0.95) translate(2px, 2px);
+    }
+
+    /* ===================== ÉCRAN JEU ===================== */
+    #screenGame {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100dvh;
+      padding: 8px 10px;
+      gap: 7px;
+      background-image: url('img/cuisinepixel3.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* HUD HAUT — seulement FOUR et TEMPS */
+    #hudTop {
+      display: flex;
+      width: 100%;
+      max-width: 380px;
+      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .hudCard {
+      flex: 1;
+      background: #fffcf5;
+      border: 3px solid #4a2c11;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hudCard .lbl {
+      font-size: 10px;
+      color: #8b5a2b;
+      text-transform: uppercase;
+    }
+
+    .hudCard .val {
+      font-size: 14px;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    #valTemp {
+      color: #d12244;
+    }
+
+    #valTimer {
+      color: #ff4466;
+    }
+
+    @keyframes clignote {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.1;
+      }
+    }
+
+    .clignote {
+      animation: clignote 0.6s steps(1) infinite;
+      color: var(--rose-sombre) !important;
+    }
+
+    /* CANVAS */
+    #cv {
+      margin-top: 270px;
+      margin-left: 10px;
+      width: 69%;
+      max-height: 320px;
+      flex: 1;
+      min-height: 0;
+      display: block;
+      touch-action: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* JAUGE MICRO EN JEU */
+    #micInGame {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 8, 0, 0.80);
+      border: 2px solid #5c2a00;
+      padding: 6px 10px;
+    }
+
+    #micInGame .mic-lbl {
+      font-size: 7px;
+      color: var(--texte2);
+      flex-shrink: 0;
+    }
+
+    #micInGameBg {
+      flex: 1;
+      height: 10px;
+      background: #1a0800;
+      border: 1px solid #3a1800;
+      overflow: hidden;
+    }
+
+    #micInGameFill {
+      height: 100%;
+      width: 0%;
+      background: var(--vert);
+      transition: width 0.05s;
+    }
+
+    #micInGameVal {
+      font-size: 7px;
+      color: var(--texte);
+      width: 32px;
+      text-align: right;
+    }
+
+    /* MESSAGE */
+    .texteintro3 {
+      position: absolute;
+      /* pas fixed, reste dans le flux */
+      background: #fab4dcf2;
+      border: 3px solid var(--brun-sombre);
+      border-radius: 20px;
+      color: var(--brun-sombre);
+      font-weight: bold;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      box-shadow: -6px 6px 0px rgba(0, 0, 0, 0.15);
+      max-width: 80%;
+      margin: 100px auto 30px auto;
+      /* haut et bas pour espacer du reste */
+      padding: 20px;
+      /* espace interne autour du texte */
+      text-align: center;
+    }
+
+    #msgBox {
+      font-size: 16px;
+      color: #4d012a;
+      line-height: 1.6;
+      padding: 0;
+      /* pas besoin si padding sur le conteneur */
+      text-align: center;
+    }
+
+    /* SOS OVERLAY */
+    #sosOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    #sosOverlay.show {
+      opacity: 1;
+    }
+
+    @keyframes sosPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    #sosTxt {
+      font-size: 52px;
+      color: var(--rose-vif);
+      letter-spacing: 10px;
+      text-shadow: 4px 4px 0px #000, 0 0 30px #ff0000;
+      animation: sosPulse 0.35s steps(2) infinite;
+    }
+
+    /* ÉCRAN FIN */
+    #screenEnd {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      gap: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #endEmoji {
+      font-size: 56px;
+    }
+
+    #endTitle {
+      font-size: 16px;
+      color: var(--rose-titre);
+      line-height: 1.8;
+      text-shadow: 3px 3px 0px #660000;
+    }
+
+    #endSub {
+      font-size: 12px;
+      color: var(--texte2);
+      line-height: 1.2;
+      max-width: 280px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== ÉCRAN ACCUEIL ==================== -->
+  <div id="screenStart">
+    <img class="imgCuisinier" src="img/cuisinier.png" alt="logo cuisinier">
+
+    <div class="TexteIntro">
+      <div>Contrôle la cuisson : touche le côté gauche pour tourner la tarte à gauche, le côté droit pour l'inverse !
+      </div>
+    </div>
+
+    <div class="texteintro2">
+      <div>Le four est déréglé !!!</div>
+      <div>CRIE = chauffe fort</div>
+      <div>SILENCE = refroidit</div>
+    </div>
+
+    <!-- Bloc permission micro -->
+    <div id="micPermBlock">
+      <div class="mic-txt">Le jeu utilise ton micro.<br>Autorise l'accès pour jouer !</div>
+
+      <button class="pixelBtn" id="btnMicPerm" onclick="demanderMicro()">
+        🎤 AUTORISER LE MICRO
+      </button>
+
+      <div class="mic-status" id="micStatus">En attente d'autorisation...</div>
+
+      <div id="micLevelWrap">
+        <div class="lev-lbl">Niveau micro :</div>
+        <div id="micLevelBg">
+          <div id="micLevelFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="pixelBtn" id="btnDemarrer" onclick="startGame()" disabled>
+      ▶ DEMARRER
+    </button>
+  </div>
+
+  <!-- ==================== ÉCRAN JEU ==================== -->
+  <div id="screenGame">
+
+    <div id="hudTop">
+      <div class="hudCard">
+        <span class="lbl">FOUR</span>
+        <span class="val" id="valTemp">20°C</span>
+      </div>
+      <div class="hudCard">
+        <span class="lbl">TEMPS</span>
+        <span class="val" id="valTimer">60</span>
+      </div>
+    </div>
+
+    <div class="texteintro3">
+      <div id="msgBox">Prépare-toi...</div>
+    </div>
+
+    <canvas id="cv"></canvas>
+
+    <div id="micInGame">
+      <span class="mic-lbl">🎤</span>
+      <div id="micInGameBg">
+        <div id="micInGameFill"></div>
+      </div>
+      <span id="micInGameVal">0%</span>
+    </div>
+
+  </div>
+
+  <!-- ==================== ÉCRAN FIN ==================== -->
+  <div id="screenEnd">
+    <div id="endEmoji">🍎</div>
+    <div id="endTitle">RÉSULTAT</div>
+    <div id="endSub"></div>
+    <button class="pixelBtn" onclick="location.reload()">↩ REJOUER</button>
+  </div>
+
+  <div id="sosOverlay"><span id="sosTxt">SOS</span></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/dessinerFour.js"></script>
+  <script src="js/dessinerTarte.js"></script>
+  <script src="js/sons.js"></script>
+  <script src="js/tactile.js"></script>
+
+
+  <script>
+
+   
+    // =====================================================
+    // LANCEMENT
+    // =====================================================
+    function startGame() {
+      if (micPreviewRaf) { cancelAnimationFrame(micPreviewRaf); micPreviewRaf = null; }
+      document.getElementById('screenStart').style.display = 'none';
+      document.getElementById('screenGame').style.display = 'flex';
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      resetState();
+      initGyroscope();
+      setTimeout(() => { resizeCanvas(); dernierRaf = performance.now(); requestAnimationFrame(boucleJeu); }, 80);
+    }
+
+    function resetState() {
+      Object.assign(state, {
+        running: true, temp: 20, tilt: 0, tiltLisse: 0,
+        timeLeft: 60, lastTick: performance.now(), volume: 0,
+        rotation: 0, gyroActif: false, spikeActive: false,
+        spikeDuration: 0, spikeTimer: 5 + Math.random() * 7,
+        perteEnCours: false,
+        segments: new Array(NB_SEGMENTS).fill(0),
+        vitesseDroite: 0.5 + Math.random() * 1.5,
+        vitesseGauche: 0.5 + Math.random() * 1.5,
+        timerVitesse: 2 + Math.random() * 4,
+        touchLeft: false, touchRight: false,
+      });
+    }
+
+    // =====================================================
+    // BOUCLE
+    // =====================================================
+    let dernierRaf = 0;
+
+    function boucleJeu(timestamp) {
+      if (!state.running && !state.perteEnCours) return;
+      requestAnimationFrame(boucleJeu);
+      const dt = Math.min(timestamp - dernierRaf, 60) / 1000;
+      dernierRaf = timestamp;
+      mettreAJourLogique(dt);
+      dessiner();
+    }
+
+    // =====================================================
+    // LOGIQUE
+    // =====================================================
+    function mettreAJourLogique(dt) {
+      if (state.perteEnCours) return;
+
+      // Micro → température
+      state.volume = getVolumeMicro();
+      const v = state.volume;
+      let deltaTemp = 0;
+      if (v < 0.03) deltaTemp = -18 * dt;
+      else if (v < 0.22) deltaTemp = (-18 + ((v - 0.03) / 0.19) * 13) * dt;
+      else if (v < 0.55) deltaTemp = (5 + ((v - 0.22) / 0.33) * 30) * dt;
+      else deltaTemp = 70 * dt;
+
+      // Spikes
+      state.spikeTimer -= dt;
+      if (state.spikeTimer <= 0 && !state.spikeActive) {
+        state.spikeActive = true;
+        state.spikeDuration = 2 + Math.random() * 3;
+        state.spikeTimer = 7 + Math.random() * 12;
+        sonSOS();
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      }
+      if (state.spikeActive) {
+        deltaTemp += 55 * dt;
+        state.spikeDuration -= dt;
+        if (state.spikeDuration <= 0) state.spikeActive = false;
+      }
+
+      state.temp = Math.max(20, Math.min(250, state.temp + deltaTemp));
+      document.getElementById('sosOverlay').classList.toggle('show', state.spikeActive);
+
+      // Vitesse aléatoire
+      state.timerVitesse -= dt;
+      if (state.timerVitesse <= 0) {
+        state.vitesseDroite = 0.4 + Math.random() * 1.8;
+        state.vitesseGauche = 0.4 + Math.random() * 1.8;
+        state.timerVitesse = 2 + Math.random() * 5;
+      }
+
+      // Rotation : tactile EN PRIORITÉ sur gyroscope
+      let tiltCible = state.tilt; // gyroscope par défaut (0 si inactif)
+      if (state.touchLeft && !state.touchRight) tiltCible = -70;
+      if (state.touchRight && !state.touchLeft) tiltCible = 70;
+      if (state.touchLeft && state.touchRight) tiltCible = 0;
+
+      state.tiltLisse += (tiltCible - state.tiltLisse) * 0.18;
+      const incli = Math.abs(state.tiltLisse);
+      if (incli > 3) {
+        const dir = state.tiltLisse > 0 ? 1 : -1;
+        const mult = dir > 0 ? state.vitesseDroite : state.vitesseGauche;
+        const speed = (incli / 90) * 380 * mult * dt;
+        state.rotation = ((state.rotation + dir * speed) % 360 + 360) % 360;
+      }
+
+      // Cuisson
+      const vitesseCuisson = Math.max(0, (state.temp - 80) / 150) * 55 * dt;
+      const vitesseBrulure = state.temp > 215 ? ((state.temp - 215) / 35) * 30 * dt : 0;
+
+      for (let i = 0; i < NB_SEGMENTS; i++) {
+        if (state.segments[i] > 110) continue;
+        const angleSeg = (i * 360 / NB_SEGMENTS + state.rotation) % 360;
+        const distBas = Math.min(Math.abs(angleSeg - 180), 360 - Math.abs(angleSeg - 180));
+        if (distBas < 60) {
+          const intensite = 1 - distBas / 60;
+          state.segments[i] = Math.min(
+            vitesseBrulure > 0 ? 130 : 105,
+            state.segments[i] + (vitesseBrulure > 0 ? vitesseBrulure : vitesseCuisson) * intensite
+          );
+        }
+      }
+
+      if (vitesseCuisson > 0.005 && Math.random() < 0.02) sonGresille();
+
+      // Timer
+      const now = performance.now();
+      if (now - state.lastTick >= 1000) { state.timeLeft--; state.lastTick = now; }
+
+      mettreAJourHUD();
+      verifierFin();
+    }
+
+    // =====================================================
+    // HUD
+    // =====================================================
+    function mettreAJourHUD() {
+      const t = state.temp;
+      const tempEl = document.getElementById('valTemp');
+      tempEl.textContent = Math.round(t) + '°C';
+      tempEl.style.color = t < 100 ? '#66aaff' : t < 160 ? '#ffcc00' : t < 215 ? '#ff6a00' : '#cc1100';
+
+      const timerEl = document.getElementById('valTimer');
+      timerEl.textContent = Math.max(0, state.timeLeft) + 's';
+      timerEl.classList.toggle('clignote', state.timeLeft <= 10);
+
+      const volPct = Math.round(state.volume * 100);
+      const mf = document.getElementById('micInGameFill');
+      mf.style.width = volPct + '%';
+      mf.style.background = volPct < 3 ? '#555' : volPct < 30 ? 'var(--vert)' : volPct < 65 ? '#ff9900' : '#cc1100';
+      document.getElementById('micInGameVal').textContent = volPct + '%';
+
+      mettreAJourMessage();
+    }
+
+    function mettreAJourMessage() {
+      const t = state.temp;
+      const incli = Math.abs(state.tiltLisse);
+      let msg = '';
+      if (state.spikeActive) msg = '⚠ FOUR DÉRÉGLÉ ! Chuchote pour calmer !';
+      else if (t < 80) msg = 'Four froid — Parle pour chauffer !';
+      else if (t > 215) msg = 'SURCHAUFFE ! Arrête de parler !';
+      else if (incli > 15) msg = state.tiltLisse > 0 ? 'Tourne vers la droite →' : '← Tourne vers la gauche';
+      else {
+        const brules = state.segments.filter(s => s > 110).length;
+        const crus = state.segments.filter(s => s < 40).length;
+        if (brules > 0) msg = '⚠ Segment brûlé ! Tourne vite !';
+        else if (crus > NB_SEGMENTS / 2) msg = 'Tourne la tarte pour cuire partout !';
+        else if (t >= 150 && t <= 190) msg = '✅ Zone idéale ! 150-190°C !';
+        else msg = 'Gère le four et tourne la tarte';
+      }
+      document.getElementById('msgBox').textContent = msg;
+    }
+
+    // =====================================================
+    // FIN DE JEU
+    // =====================================================
+    function verifierFin() {
+      if (state.perteEnCours) return;
+      const nbBrules = state.segments.filter(s => s > 110).length;
+      const nbCuits = state.segments.filter(s => s >= 65 && s <= 105).length;
+      if (nbBrules >= 1) { state.perteEnCours = true; setTimeout(() => finJeu(false, 'brulee'), 2000); return; }
+      if (nbCuits === NB_SEGMENTS) return finJeu(true, 'parfaite');
+      if (state.timeLeft <= 0) {
+        const score = Math.round(state.segments.reduce((a, b) => a + b, 0) / NB_SEGMENTS);
+        return finJeu(score >= 55, 'timeout', score);
+      }
+    }
+
+    function finJeu(victoire, raison, score) {
+      if (!state.running && !state.perteEnCours) return;
+      state.running = false; state.perteEnCours = false;
+      document.getElementById('sosOverlay').classList.remove('show');
+      document.getElementById('screenGame').style.display = 'none';
+      document.getElementById('screenEnd').style.display = 'flex';
+      if (victoire) {
+        document.getElementById('endEmoji').textContent = '🍎';
+        document.getElementById('endTitle').textContent = 'PARFAIT !';
+        document.getElementById('endSub').textContent = 'La tarte est cuite.\nLe fragment reprend vie !';
+        sonVictoire();
+        if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 160]);
+      } else if (raison === 'brulee') {
+        document.getElementById('endEmoji').textContent = '🖤';
+        document.getElementById('endTitle').textContent = 'BRÛLÉE...';
+        document.getElementById('endSub').textContent = 'Le four a eu raison de ta tarte.\nMaîtrise ta voix !';
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+      } else {
+        document.getElementById('endEmoji').textContent = '⏱';
+        document.getElementById('endTitle').textContent = 'TEMPS ÉCOULÉ';
+        document.getElementById('endSub').textContent = `Score : ${score}%\n${score >= 55 ? 'Pas loin !' : 'À refaire !'}`;
+      }
+    }
+
+
+  </script>
+</body>
+
+</html>
